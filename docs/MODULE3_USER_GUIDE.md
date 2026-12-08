@@ -65,3 +65,9 @@ For the illustrated sequence, replay and downloads, see [full-sequence inference
 ## 5. If you need another workflow
 
 The root application includes other industrial and synthetic examples and supported STEP routes. Their controls, training inputs and model compatibility differ. Consult the [workflow catalogue](WORKFLOW_CATALOGUE.md), [capability matrix](CAPABILITIES.md) and [troubleshooting guide](TROUBLESHOOTING.md). The [original illustrated manual](ILLUSTRATED_MODULE3_MANUAL.md) retains the broader examples and dated verification record.
+
+## Local workplan replay
+
+In a local build with the workplan companion running, enter its loopback URL and session token, then select **Connect**. Choose a case and its supplied revision, and select **Run Workplan**. Each launch requests a fresh run. Use **Workplan step** to inspect the initial stock, setup transfers and cuts; operation, setup, feature, tool, removed volume and any recorded offcut are shown for the selected frame. A blocked run reports its reason and preserves the last valid stock.
+
+The companion replay has its own viewer and does not alter the sampled Gym or its downloads. The companion must explicitly allow the local page origin. A secure page also requires a session token and the browser's loopback-network permission. Only connect and share data where the companion and its display payloads have been authorized for that origin.
