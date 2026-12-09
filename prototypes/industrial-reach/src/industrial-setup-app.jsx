@@ -10,8 +10,26 @@ import {PathOutline} from './industrial-path-plan.jsx';
 import {reachDirections,reachPresets,resolveReachAction,reachFeatureOptions} from './industrial-reach-controls.mjs';
 import {downloadGeometry} from './industrial-geometry-export.mjs';
 import {reachDrillingEnvelope} from './industrial-reach-drilling-view.mjs';
+import {STLLoader} from 'three/addons/loaders/STLLoader.js';
+import {Module3ReplayConnection} from './module3_replay_connection.jsx';
 
-export function SetupGymApp(props){validateSetupProvenance(props.provenance,setupSceneId(props.data));return <VerifiedSetupApp {...props}/>;}
+const createReplayView = container => new window.ShadowView.View(container);
+const decodeReplaySTL = bytes => {
+  const geometry = new STLLoader().parse(bytes);
+  try {
+    return {positions: geometry.attributes.position.array, normals: geometry.attributes.normal.array};
+  } finally {
+    geometry.dispose();
+  }
+};
+
+export function SetupGymApp(props) {
+  validateSetupProvenance(props.provenance, setupSceneId(props.data));
+  return <>
+    <VerifiedSetupApp {...props}/>
+    <Module3ReplayConnection createView={createReplayView} decodeSTL={decodeReplaySTL}/>
+  </>;
+}
 function VerifiedSetupApp({data,catalog,onSelectCase,initialMode,figureBaseUrl='figures/',focusOnMount}){
   const [state,dispatch]=useReducer((s,e)=>reduceSetupSession(data,s,e),null,()=>createSetupSession(data,initialMode));
   const viewRef=useRef(null),sceneRef=useRef(null),[webgl,setWebgl]=useState(false),[layers,setLayers]=useState(allMaterialLayers),[exportStatus,setExportStatus]=useState(''),[exportBusy,setExportBusy]=useState(false),exportWorker=useRef(null);

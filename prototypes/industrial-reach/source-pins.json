@@ -1,6 +1,6 @@
 {
   "schema": "industrial-reach-publication-source-1",
-  "scope": "Reach runtime and UI with sampled intermediate STL geometry export and full-sequence inference; unchanged training arithmetic, case/model identities and simulation geometry. Historical source closures retained separately. No manufacturing qualification.",
+  "scope": "Reach runtime and UI with sampled STL geometry downloads and a separate local workplan companion replay. Historical source closures are retained separately. No manufacturing qualification.",
   "original_dataset_raw_sha256": "9ee0c2b1342a2b6c742884378afabd8a337f18d74a913a3ada48d814222d12f6",
   "files": [
     {
@@ -155,8 +155,8 @@
     },
     {
       "path": "src/industrial-setup-app.jsx",
-      "sha256": "61e841eeb021037173087be21e9a1e7466e0b54c4ac01ef5024d66c247f1bb54",
-      "size_bytes": 24154,
+      "sha256": "f2497b6c415625b37900886d542a5ae0497a3b1647c46d39fdf06e6805a80316",
+      "size_bytes": 24717,
       "role": "geometry_export_ui"
     },
     {
@@ -257,8 +257,8 @@
     },
     {
       "path": "src/view.js",
-      "sha256": "a6f85662deed3508c1a28f0e15468436d349482e14a50595e265d2b7b17b19dd",
-      "size_bytes": 49989,
+      "sha256": "2d294da95f6a6505f70ff8a038e93c7f311115c6b71806f9bb2e793df3657a11",
+      "size_bytes": 50191,
       "role": "drilling_display_and_next_action_v11_source"
     },
     {
@@ -272,6 +272,26 @@
       "sha256": "157e59faccd3b27b6f4119613c50f3cc221456f75123f3e95bc2d798d78aaf7f",
       "size_bytes": 423,
       "role": "sampled_geometry_export_worker"
+    },
+    {
+      "path": "src/module3_replay_connection.jsx",
+      "sha256": "bb36142985a88d8e1ec0db42cccc2592d1cb9f92a8be52d9e5b95bffbf87b3d3",
+      "size_bytes": 6626
+    },
+    {
+      "path": "src/module3_replay_panel.jsx",
+      "sha256": "739028bf4fcb50f7e038b60c010fa93ef3fd6199df425d5d3d4bf7a900395f75",
+      "size_bytes": 9738
+    },
+    {
+      "path": "src/module3_replay_client.mjs",
+      "sha256": "a805cd7e0fb83c99d3604d5715cb93088f5eac71b04a8fbd1564a12fcbd8e3ed",
+      "size_bytes": 7540
+    },
+    {
+      "path": "src/module3_indexed_stock.mjs",
+      "sha256": "273133153fabf0ed184edaae64018b66863de81a5e12deeada8e167f83de9b9d",
+      "size_bytes": 4076
     }
   ],
   "historical_runtime": {
@@ -296,5 +316,6 @@
     "path": "source-pins-v11.json",
     "sha256": "f2ed52e17482b60a225d1f8ef65703d570d28f20a23b6ba420dbae79dc686886",
     "role": "Published drilling display and next-action closure immediately before full-sequence inference integration"
-  }
+  },
+  "strategic_replay_revision": "shadow-companion-review-v1"
 }

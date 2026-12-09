@@ -517,13 +517,13 @@ export class View {
       camera:{type:this.camera.type,world_matrix:this.camera.matrixWorld.toArray(),projection_matrix:this.camera.projectionMatrix.toArray(),zoom:this.camera.zoom},
       approximation:{profile:'sparse-cell-and-tessellated-surface-display',certified_error_bound_mm:null,authoritative_volume:false}};
   }
-  updateBrep({info,remaining,target,holding,removed},{action=null,section=null,cutaway=false,keepCamera=true}={}){
+  updateBrep({info,remaining,target,holding,removed,offcut},{action=null,section=null,cutaway=false,keepCamera=true}={}){
     const bounds=info.stock_bounds_mm,span=bounds[1].map((v,i)=>v-bounds[0][i]);
-    this.meta={...info,origin_mm:bounds[0],shape:span,pitch_mm:1,radius_reference:'automatic_enclosing_cylinder'};
+    this.meta={...info,origin_mm:bounds[0],shape:span,pitch_mm:1,radius_reference:info.radius_reference??'automatic_enclosing_cylinder'};
     this.clear();this.renderer.localClippingEnabled=true;
     const planes=[];
     if(cutaway&&section){const n=new THREE.Vector3();n.setComponent(section.axis,-1);planes.push(new THREE.Plane(n,section.station));}
-    const addMesh=(data,color,opacity,order)=>{
+    const addMesh=(data,color,opacity,order,role)=>{
       if(!data?.positions?.length)return;
       const geometry=new THREE.BufferGeometry();
       geometry.setAttribute('position',new THREE.BufferAttribute(data.positions,3));
@@ -531,13 +531,13 @@ export class View {
       const material=new THREE.MeshStandardMaterial({color,roughness:.58,metalness:.12,
         transparent:opacity<1,opacity,depthWrite:opacity===1,side:THREE.DoubleSide,clippingPlanes:planes,
         polygonOffset:true,polygonOffsetFactor:order===3?-1:0,polygonOffsetUnits:order===3?-1:0});
-      const mesh=new THREE.Mesh(geometry,material);mesh.renderOrder=order;this.group.add(mesh);
+      const mesh=new THREE.Mesh(geometry,material);mesh.renderOrder=order;mesh.userData.replayRole=role;if(data.indexed)mesh.userData.indexedMesh=data.indexed;this.group.add(mesh);
       const edges=new THREE.EdgesGeometry(geometry,30),lineMaterial=new THREE.LineBasicMaterial({color:0x004070,
         transparent:true,opacity:.22,clippingPlanes:planes});
       this.group.add(new THREE.LineSegments(edges,lineMaterial));
     };
-    addMesh(remaining,'#c2d1dc',removed?.positions?.length ? .35 : 1,1);
-    addMesh(target,'#087f8c',1,3);addMesh(holding,'#526079',1,3);addMesh(removed,'#f5a544',.48,2);
+    addMesh(remaining,'#c2d1dc',removed?.positions?.length ? .35 : 1,1,'remaining');
+    addMesh(target,'#087f8c',1,3,'target');addMesh(holding,'#526079',1,3,'holding');addMesh(removed,'#f5a544',.48,2,'removed');addMesh(offcut,'#8398ab',.50,2,'offcut');
     this.stockOutline(this.meta);
     if(action){
       const mode=action.process,d=mode==='milling'?action.direction:info.axis.direction.map(v=>v*(action.operation==='face_negative'?-1:1));
